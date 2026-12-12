@@ -7,11 +7,11 @@ from .streams import BUSY, ID_ERROR, Unsupported
 LIMIT = 8192
 
 
-def encode(value):
+def encode(value, *, nested=False):
     if value is None:
         return b"*-1\r\n"
     if isinstance(value, list):
-        return b"*%d\r\n" % len(value) + b"".join(encode(v) for v in value)
+        return b"*%d\r\n" % len(value) + b"".join(encode(v, nested=True) for v in value)
     if type(value) is int:
         return b":%d\r\n" % value
     if value == ID_ERROR:
@@ -20,7 +20,7 @@ def encode(value):
         )
     if value == BUSY:
         return b"-BUSYGROUP Consumer Group name already exists\r\n"
-    if value in ("OK", "PONG"):
+    if not nested and value in ("OK", "PONG"):
         return b"+" + value.encode() + b"\r\n"
     buf = value.encode("utf8")
     return b"$%d\r\n" % len(buf) + buf + b"\r\n"

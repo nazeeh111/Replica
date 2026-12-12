@@ -36,6 +36,14 @@ def diagnosis():
     }
 
 
+def coarse_rules(models):
+    options = {m.redelivery_counts for m in models}
+    if len(options) != 1:
+        raise ValueError("ordinary history count is unidentified")
+    increments = options.pop()
+    return Rules(True, True, True, increments, True, True, increments, True, True, True)
+
+
 def collect():
     if (OUT / "learning.json").exists():
         raise FileExistsError("use a clean study directory")
@@ -56,9 +64,7 @@ def collect():
         # The coarse, deliberately fallible spec model uses the live redelivery count
         # learned from the first trace for *all* history. It is never a trust profile.
         coarse, _ = learn("guided", SEEDS[0], query, stop_before_repair=True)
-        options = {m.redelivery_counts for m in coarse}
-        assert len(options) == 1
-        v0 = Rules(True, True, True, options.pop(), True, True, True, True, True, True)
+        v0 = coarse_rules(coarse)
         case = diagnosis()
         old = simulate(case, lambda: Stream(v0), snapshots=True)
         actual = simulate(case, lambda: ref.fresh("diagnosis"), snapshots=True)

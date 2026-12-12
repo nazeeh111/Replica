@@ -20,3 +20,5 @@ dist/
 *.sock
 /private/
 /traces/
+
+/.taste-skill/

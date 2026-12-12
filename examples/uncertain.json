@@ -1,0 +1,74 @@
+{
+  "steps": [
+    {
+      "send": [
+        "XADD",
+        "jobs",
+        "$clock-*",
+        "job",
+        "order"
+      ],
+      "loss": "either",
+      "on_timeout": [
+        {
+          "send": [
+            "XADD",
+            "jobs",
+            "$clock-*",
+            "job",
+            "order"
+          ],
+          "expect": "1000-0"
+        }
+      ]
+    },
+    {
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "worker",
+        "COUNT",
+        "1",
+        "NOACK",
+        "STREAMS",
+        "jobs",
+        ">"
+      ],
+      "expect": [
+        [
+          "jobs",
+          [
+            [
+              "1000-0",
+              [
+                "job",
+                "order"
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "expect": {
+    "entries": [
+      [
+        "1000-0",
+        "order"
+      ]
+    ],
+    "pending": [],
+    "cursor": "1000-0"
+  },
+  "forbid": {
+    "jobs": [
+      "alarm",
+      "discard"
+    ],
+    "pending": [
+      "1000-0"
+    ]
+  },
+  "name": "publish-010010-1"
+}

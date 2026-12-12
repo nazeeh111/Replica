@@ -1,0 +1,63 @@
+{
+  "expect": {
+    "cursor": "1000-0",
+    "entries": [],
+    "pending": [
+      [
+        "1000-0",
+        "a",
+        2
+      ]
+    ]
+  },
+  "forbid": {
+    "jobs": [
+      "parcel"
+    ]
+  },
+  "name": "missing-payload",
+  "steps": [
+    {
+      "send": [
+        "XADD",
+        "jobs",
+        "1000-*",
+        "job",
+        "parcel"
+      ]
+    },
+    {
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "a",
+        "COUNT",
+        "1",
+        "STREAMS",
+        "jobs",
+        ">"
+      ]
+    },
+    {
+      "send": [
+        "XDEL",
+        "jobs",
+        "1000-0"
+      ]
+    },
+    {
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "a",
+        "COUNT",
+        "1",
+        "STREAMS",
+        "jobs",
+        "0"
+      ]
+    }
+  ]
+}

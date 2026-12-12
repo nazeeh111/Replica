@@ -76,8 +76,8 @@ def replay(case, row):
     )
     require(set(row["records"]) == set(prepare(case)[1]), "missing or extra loss world")
     worlds = []
-    for loss, tape in row["records"].items():
-        backend = Replay(tape)
+    for loss in prepare(case)[1]:
+        backend = Replay(row["records"][loss])
         worlds.append(execute(case, backend, loss))
         backend.finish()
     return reduce_worlds(worlds)

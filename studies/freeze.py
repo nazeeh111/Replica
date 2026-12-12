@@ -96,6 +96,20 @@ def draw(cases, seed):
     return {name: case for name, case in cases.items() if name.rsplit("-", 1)[0] in chosen}
 
 
+def prediction_digest(cases, learned):
+    from replica.streams import Stream
+    from replica.workflow import simulate
+
+    fixed = Rules(**learned["rules"])
+    ceiling = learned["calibration"]["ceiling"]
+    return fingerprint(
+        {
+            name: simulate(case, lambda: Stream(fixed), ceiling=ceiling)["verdict"]
+            for name, case in cases.items()
+        }
+    )
+
+
 def freeze():
     validate_split()
     study = load("learning")
@@ -113,6 +127,7 @@ def freeze():
     save("profile", learned)
     cases = frame()
     manifest = {
+        "predictions": prediction_digest(cases, learned),
         "frame": fingerprint(cases),
         "calibration": fingerprint(calibration()),
         "profile": fingerprint(learned),

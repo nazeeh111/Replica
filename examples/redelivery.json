@@ -1,0 +1,153 @@
+{
+  "expect": {
+    "cursor": "4107-1",
+    "entries": [
+      [
+        "4107-1",
+        "jade"
+      ]
+    ],
+    "pending": [
+      [
+        "4107-0",
+        "worker",
+        2
+      ],
+      [
+        "4107-1",
+        "worker",
+        3
+      ]
+    ]
+  },
+  "forbid": {
+    "jobs": [
+      "alarm",
+      "amber"
+    ],
+    "pending": []
+  },
+  "name": "mixed-redelivery",
+  "steps": [
+    {
+      "send": [
+        "XADD",
+        "jobs",
+        "4107-*",
+        "job",
+        "amber"
+      ]
+    },
+    {
+      "send": [
+        "XADD",
+        "jobs",
+        "4107-*",
+        "job",
+        "jade"
+      ]
+    },
+    {
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "worker",
+        "COUNT",
+        "2",
+        "STREAMS",
+        "jobs",
+        ">"
+      ]
+    },
+    {
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "worker",
+        "COUNT",
+        "2",
+        "STREAMS",
+        "jobs",
+        "0"
+      ]
+    },
+    {
+      "loss": "either",
+      "on_timeout": [
+        {
+          "else": [],
+          "if_reply": [
+            [
+              "4107-0",
+              [
+                "job",
+                "amber"
+              ]
+            ],
+            [
+              "4107-1",
+              [
+                "job",
+                "jade"
+              ]
+            ]
+          ],
+          "send": [
+            "XRANGE",
+            "jobs",
+            "-",
+            "+"
+          ],
+          "then": [
+            {
+              "expect": 1,
+              "send": [
+                "XDEL",
+                "jobs",
+                "4107-0"
+              ]
+            }
+          ]
+        }
+      ],
+      "send": [
+        "XDEL",
+        "jobs",
+        "4107-0"
+      ]
+    },
+    {
+      "expect": [
+        [
+          "jobs",
+          [
+            [
+              "4107-0",
+              null
+            ],
+            [
+              "4107-1",
+              [
+                "job",
+                "jade"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "send": [
+        "XREADGROUP",
+        "GROUP",
+        "team",
+        "worker",
+        "COUNT",
+        "2",
+        "STREAMS",
+        "jobs",
+        "0"
+      ]
+    }
+  ]
+}

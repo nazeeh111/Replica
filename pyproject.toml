@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
 
 [project]
 name = "replica-streams"
@@ -15,11 +15,15 @@ dependencies = []
 [project.scripts]
 replica = "replica.cli:main"
 
-[tool.setuptools]
-packages = ["replica"]
-
-[tool.setuptools.package-data]
-replica = ["data/*.json", "viewer.html"]
+[tool.hatch.build]
+only-include = [
+    "replica/__init__.py", "replica/__main__.py", "replica/agent.py",
+    "replica/bench.py", "replica/cli.py", "replica/evidence.py", "replica/export.py",
+    "replica/repair.py", "replica/server.py", "replica/streams.py", "replica/viewer.py",
+    "replica/wire.py", "replica/workflow.py", "replica/viewer.html",
+    "replica/data/profile.json", "replica/data/witness.json", "replica/data/bench.json",
+    "replica/data/NOTICE", "replica/data/OFL.txt", "replica/data/Geist.woff2",
+]
 
 [tool.ruff]
 line-length = 100

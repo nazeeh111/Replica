@@ -1,0 +1,58 @@
+"""Run in a fresh empty directory with an installed wheel and no network interfaces up."""
+
+import hashlib
+import json
+import os
+import socket
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+
+def run(*args, status=0):
+    command = [sys.executable, "-I", "-S", "replica.pyz", *args]
+    proc = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    assert proc.returncode == status, (proc.stdout, proc.stderr)
+    return json.loads(proc.stdout)
+
+
+assert os.geteuid() != 0
+assert os.listdir("/sys/class/net") == ["lo"]
+assert Path("/sys/class/net/lo/operstate").read_text().strip() == "down"
+assert len(Path("/proc/net/route").read_text().splitlines()) == 1
+assert set(os.environ) <= {"PATH", "HOME", "LANG", "LC_CTYPE", "PYTHONUTF8"}
+assert not list(Path.home().iterdir())
+assert not list(Path.cwd().iterdir())
+from replica import __version__, check
+from replica.export import export
+
+print("Isolated wheel", __version__, "UID", os.geteuid(), "interfaces", socket.if_nameindex())
+assert check({})["verdict"] == "unsupported"
+dummy = b"replica-private-synthetic-canary"
+Path("private.trace").write_bytes(dummy)
+Path.home().joinpath("unused").write_bytes(dummy)
+export("replica.pyz")
+with zipfile.ZipFile("replica.pyz") as z:
+    hashes = json.loads(z.read("SHA256.json"))
+    assert sorted(z.namelist()) == sorted([*hashes, "SHA256.json"])
+    for name, expected in hashes.items():
+        data = z.read(name)
+        assert dummy not in data and hashlib.sha256(data).hexdigest() == expected
+        assert name.endswith((".py", ".json", ".html", ".woff2", "OFL.txt", "NOTICE"))
+    case = json.loads(z.read("replica/data/witness.json"))["regression"]["program"]
+assert run("reproduce")["false_pass"]
+run("repair", "--out", "repair.json")
+rerun = run("retest", "repair.json")
+assert rerun["original"]["offline"]["verdict"] == "fail"
+assert rerun["fresh"]["offline"]["verdict"] == "pass"
+Path("case.json").write_text(json.dumps(case))
+assert run("check", "case.json")["verdict"] == "pass"
+assert run("check", "case.json", "--target", "other", status=2)["verdict"] == "unsupported"
+assert run("benchmark")["primary"]["passes"] == 168
+run("view", "viewer.html")
+run("export", "second.pyz")
+assert Path("replica.pyz").read_bytes() == Path("second.pyz").read_bytes()
+print(
+    "Credential-free export, branch repair, fresh replay, viewer, benchmark and byte comparison passed"
+)

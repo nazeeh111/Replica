@@ -1,0 +1,31 @@
+{
+  "calls": {
+    "calibration": 830,
+    "control": 6,
+    "diagnosis": 20,
+    "regression": 22,
+    "test": 5948,
+    "training": 234
+  },
+  "receipts": "6eee5b2a8212fc125c3f6e5501a5e42e0902c56792ade78730d462c7e646f0bf",
+  "service": {
+    "adapter_sha256": "f2c74cbe9d5624a910bec1a557a34571f688b138cb26f9a827eea51ac77ec646",
+    "binary_sha256": "585976892302d18e8556185afd5e0058dec35e08670943c8f303d1cf3544aa58",
+    "commit": "24276984103ce0a72b004a71d921a53553adbc9d",
+    "date": "2026-12-12",
+    "module_sha256": "1156942c657424e4244e2db71ce25f9963d43bf4bb6831c610bcd93ab65f5805",
+    "service": "valkey/8.1.13",
+    "spec_sha256": {
+      "xack.json": "d36c25573a6af901b47ad6c699cd81584949dbcf333cac253a220a352b41b26e",
+      "xadd.json": "229579500a5c32ebe07653328db07f032e3f6409b275e1dadcc4d94a0bfa377d",
+      "xdel.json": "d7e482d562347db7fab9aab64b58b5a8d21a0784e81b5480792aa2595f8ac26b",
+      "xgroup-create.json": "18c9b5a481a59f13531cb1811eee93f1f7d649d03f050f7155d5d44a10a2f44e",
+      "xinfo-groups.json": "28f47484740dfb8c4ca1525ef5e5b7abc759961df70b0e0ad8a7af8eb4a6ea38",
+      "xpending.json": "19fb55b68f29f78d3b2888317e414be48fd431e5657b2d1e434bbb6eea68f044",
+      "xrange.json": "36eca38d76e7edef5b5575dc80c485acd1e5609ea8b984c343b2a8175584c295",
+      "xreadgroup.json": "23adf1f27e59c0acfa901a447af9bffc493dd2d9d11f043ddbe99ad77f829bb1"
+    },
+    "stream_source_sha256": "ed854f65e80df187776ce1616aaabe6555e6aad3cd2e9209e0bbc645c3c0c3eb",
+    "transport": "ValkeyModule_Call RESP2 over pipes"
+  }
+}

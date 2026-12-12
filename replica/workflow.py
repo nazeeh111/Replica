@@ -150,7 +150,8 @@ def observe(read: Callable) -> dict:
 
 def effects(program, state):
     checks = []
-    for key, expected in program["expect"].items():
+    for key in ("entries", "pending", "cursor"):
+        expected = program["expect"][key]
         checks.append(
             {
                 "check": key,
@@ -159,7 +160,7 @@ def effects(program, state):
                 "ok": state[key] == expected,
             }
         )
-    for kind, values in program.get("forbid", {}).items():
+    for kind, values in sorted(program.get("forbid", {}).items()):
         seen = (
             [v for _, v in state["entries"]]
             if kind == "jobs"
