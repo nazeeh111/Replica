@@ -17,9 +17,22 @@ def run(*args, status=0):
     return json.loads(proc.stdout)
 
 
+def explain_failure(exc_type, exc, tb):
+    # Expose the failing check location as an annotation even without downloadable logs.
+    while tb.tb_next:
+        tb = tb.tb_next
+    print(
+        f"::error file=scripts/isolated.py,line={tb.tb_lineno}::Isolation check failed ({exc_type.__name__})"
+    )
+    sys.__excepthook__(exc_type, exc, tb)
+
+
+sys.excepthook = explain_failure
 assert os.geteuid() != 0
-assert os.listdir("/sys/class/net") == ["lo"]
-assert Path("/sys/class/net/lo/operstate").read_text().strip() == "down"
+# An inherited sysfs mount may describe the runner's original network namespace.
+# Query the kernel from this process instead, and require even loopback to be down.
+assert [name for _, name in socket.if_nameindex()] == ["lo"]
+assert json.loads(subprocess.check_output(["ip", "-j", "link", "show", "up"])) == []
 assert len(Path("/proc/net/route").read_text().splitlines()) == 1
 assert set(os.environ) <= {"PATH", "HOME", "LANG", "LC_CTYPE", "PYTHONUTF8"}
 assert not list(Path.home().iterdir())
