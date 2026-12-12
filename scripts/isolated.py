@@ -32,7 +32,11 @@ assert os.geteuid() != 0
 # An inherited sysfs mount may describe the runner's original network namespace.
 # Query the kernel from this process instead, and require even loopback to be down.
 assert [name for _, name in socket.if_nameindex()] == ["lo"]
-assert json.loads(subprocess.check_output(["ip", "-j", "link", "show", "up"])) == []
+# Filtering a JSON link dump with "show up" can leave empty records. Check
+# the actual interface name and flags in the unfiltered namespace instead.
+links = json.loads(subprocess.check_output(["ip", "-j", "link", "show"]))
+assert len(links) == 1 and links[0]["ifname"] == "lo"
+assert "UP" not in links[0]["flags"] and links[0]["operstate"] == "DOWN"
 assert len(Path("/proc/net/route").read_text().splitlines()) == 1
 assert set(os.environ) <= {"PATH", "HOME", "LANG", "LC_CTYPE", "PYTHONUTF8"}
 assert not list(Path.home().iterdir())
