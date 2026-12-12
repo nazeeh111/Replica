@@ -250,12 +250,21 @@ def simulate(program, factory, *, ceiling=32, snapshots=False):
 
 def divergence(left, right):
     """Locate the first observable difference used by a decision or terminal check."""
-    for index, (a, b) in enumerate(zip(left["events"], right["events"]), start=1):
+    shared = list(zip(left["events"], right["events"]))
+    first = None
+    for index, (a, b) in enumerate(shared, start=1):
         for key in ("send", "route", "ok"):
             if a.get(key) != b.get(key):
-                return {"step": index, "kind": key, "offline": a, "reference": b}
-    if len(left["events"]) != len(right["events"]):
-        return {"step": min(len(left["events"]), len(right["events"])) + 1, "kind": "length"}
+                first = {"step": index, "kind": key, "offline": a, "reference": b}
+                break
+        if first:
+            break
+    if first is None and len(left["events"]) != len(right["events"]):
+        first = {"step": len(shared) + 1, "kind": "length"}
+    # Once the client takes a different branch, later prefixes cannot be aligned.
+    if first and first["kind"] in ("route", "send", "length"):
+        return first
+    terminal = None
     for field in ("entries", "pending", "cursor"):
         if left["state"][field] == right["state"][field]:
             continue
@@ -266,13 +275,18 @@ def divergence(left, right):
             "reference": right["state"][field],
         }
         # When prefix observations exist, trace back through the final uninterrupted mismatch.
-        for index in range(len(left["events"]) - 1, -1, -1):
-            a, b = left["events"][index], right["events"][index]
+        for index in range(len(shared) - 1, -1, -1):
+            a, b = shared[index]
             # A logical clock tick cannot modify the three observed effects.
             if "clock_ms" in a and "clock_ms" in b:
                 continue
             if "state" not in a or "state" not in b or a["state"][field] == b["state"][field]:
                 break
             diff.update(step=index + 1, send=a["send"])
-        return diff
-    return None
+        if terminal is None or diff.get("step", len(shared) + 1) < terminal.get(
+            "step", len(shared) + 1
+        ):
+            terminal = diff
+    if first and (not terminal or first["step"] <= terminal.get("step", len(shared) + 1)):
+        return first
+    return terminal

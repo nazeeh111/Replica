@@ -6,7 +6,8 @@ from pathlib import Path
 
 from .evidence import check, load_data
 from .repair import repair, run_lab
-from .workflow import canonical, require
+from .streams import Rules, Stream
+from .workflow import canonical, require, simulate
 
 
 def content(program=None):
@@ -17,10 +18,23 @@ def content(program=None):
     study = load_data("bench")
     study.pop("cases")
     panels = {"before": before, "after": after, "fresh": fresh}
+    proof = load_data("profile")
+    for name, trial in study.pop("retries").items():
+        replay = simulate(
+            trial["program"],
+            lambda: Stream(Rules(**proof["rules"])),
+            ceiling=proof["calibration"]["ceiling"],
+        )
+        require(replay == trial["reference"], "retry comparison drift")
+        panels[name] = {
+            "offline": replay,
+            "reference": trial["reference"],
+            "workflow": trial["program"]["name"],
+        }
     if program is not None:
         result = check(program)
         panels["local"] = {"offline": result, "workflow": result.get("workflow", "local")}
-    data = {"panels": panels, "study": study, "proof": load_data("profile")}
+    data = {"panels": panels, "study": study, "proof": proof}
     # Escape at the HTML boundary, including strings in explicitly supplied workflows.
     payload = (
         canonical(data).replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")

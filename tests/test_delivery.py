@@ -24,6 +24,17 @@ def case():
 
 
 class Delivery(unittest.TestCase):
+    def test_packaged_examples_match_the_checkout(self):
+        from replica import example
+        from replica.bench import EXAMPLES
+
+        for name in EXAMPLES:
+            expected = json.loads(Path(f"examples/{name}.json").read_text())
+            self.assertEqual(example(name), expected)
+            with redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(main(["example", name]), 0)
+            self.assertEqual(json.loads(out.getvalue()), expected)
+
     def test_cli_codes(self):
         for name, label, code in (
             ("safe-retry", "pass", 0),

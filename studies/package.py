@@ -1,5 +1,6 @@
 """Generate the compact historical replay set for the distributable CLI."""
 
+import csv
 from hashlib import sha256
 from pathlib import Path
 
@@ -14,14 +15,29 @@ from .workloads import frame
 def compact():
     report = load("report")
     sample = load("draw")
-    programs = draw(frame(), int(sample["seed"]))
+    population = frame()
+    programs = draw(population, int(sample["seed"]))
     observed = read_rows(RESULTS / "test.jsonl", programs)
     rows = []
+    with (RESULTS / "pairs.csv").open() as f:
+        predicted = {
+            row["case"]: row[report["primary"]]
+            for row in csv.DictReader(f)
+            if row["case"] in programs
+        }
+    retry_cases = {"uncertain": "publish-010010-1", "safe-retry": "publish-010010-0"}
     for name, program in programs.items():
         actual = replay(program, observed[name])
         rows.append([program, actual["verdict"], fingerprint(observed[name])])
     return {
         "cases": rows,
+        "predictions": fingerprint(predicted),
+        "retries": {
+            key: {"program": programs[name], "reference": replay(programs[name], observed[name])}
+            for key, name in retry_cases.items()
+        },
+        "blind-retry": population["publish-000010-1"],
+        "break_even": report["break_even"],
         "risk": report["risk"],
         "primary": report["methods"][report["primary"]],
         "across_seeds": report["across_seeds"],

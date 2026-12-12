@@ -1,8 +1,11 @@
 # Replica
 
-**Which offline passes can you trust?** Replica runs a small Valkey Streams client in
-fresh local state, follows its retry branches, then reads the queue back. It reports
-`pass`, `fail` or `unsupported` as JSON. An unresolved outcome goes back to the reference.
+**Which offline passes can you trust?** Replica runs branching Valkey Streams
+workflows in fresh local state and reads the queue back. It reports `pass`, `fail`
+or `unsupported` as JSON. Send unresolved outcomes to a disposable reference.
+
+[Download the CLI, wheel and viewer](https://github.com/nazeeh111/Replica/releases/latest) ·
+[Workflow guide](docs/guide.md) · [Paired results](docs/study.md)
 
 A deleted message can still be pending. In the [worked case](examples/missing-payload.json),
 the old simulator and Valkey returned the same ID and null payload. Only the delivery
@@ -10,7 +13,9 @@ counts differed. Replica catches that false pass by checking the state after the
 
 ## Try the repair
 
-Python 3.11 or newer. No service, keys or runtime packages are needed for this path.
+Use Python 3.11 or newer. With the release archive, run
+`python3 -I -S replica.pyz demo`. No service, keys or runtime packages are needed.
+To start from source instead, run the following.
 
 ```sh
 git clone https://github.com/nazeeh111/Replica.git
@@ -24,13 +29,20 @@ reproduces the old pass against a recorded reference failure, fits one rule from
 a separate probe, checks the original again, then passes a new mixed batch under
 both loss timings. [Reproduce each stage offline](docs/guide.md#repair-lab).
 
+<details>
+<summary>Inspect the false pass in the offline viewer</summary>
+
+![Replica viewer at step four. On the same history read, the old model counted two deliveries and Valkey counted one. The expected and observed pending entries differ.](docs/viewer.png)
+
+</details>
+
 ## Install and check a workflow
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-replica check examples/safe-retry.json
+replica example safe-retry | replica check -
 replica export replica.pyz
 python -I -S replica.pyz benchmark
 ```
@@ -40,6 +52,10 @@ python -I -S replica.pyz benchmark
 | [pass](examples/safe-retry.json) | 0 | All reachable outcomes satisfy the stated checks within the pinned profile. |
 | [fail](examples/blind-retry.json) | 1 | Inspect the mismatched reply or effect. |
 | [unsupported](examples/uncertain.json) | 2 | Run against a real disposable instance. Never silently promote to pass. |
+
+Use **Lost reply** in the viewer to compare a blind retry with reading the stream
+first. The [comparison command](docs/guide.md#compare-against-valkey) runs a
+synthetic workflow on both systems and traces the first consequential difference.
 
 The CLI, [Python SDK, MCP tool and loopback server](docs/guide.md) share the same
 local engine. Use `replica evidence` to inspect the probes, command specification

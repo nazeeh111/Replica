@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import Replica, Unsupported, __version__, check, profile
+from .bench import EXAMPLES, example
 from .evidence import SERVICE, unsupported
 from .repair import demonstration, repair, run_lab
 from .workflow import MAX_BYTES, canonical, parse, require
@@ -39,6 +40,8 @@ def parser():
         if name == "serve":
             cmd.add_argument("--port", type=int, default=0, help="0 chooses a free port")
     commands.add_parser("demo", help="verify the historical repair and a fresh case")
+    sample = commands.add_parser("example", help="print a bundled workflow for check or view")
+    sample.add_argument("name", choices=EXAMPLES)
     commands.add_parser("agent", help="MCP tools over standard input and output")
     commands.add_parser("benchmark", help="replay the frozen primary test set offline")
     commands.add_parser("reproduce", help="reproduce the historical false pass")
@@ -85,6 +88,8 @@ def run(args):
         result = profile(**options)
     elif action == "demo":
         result = demonstration()
+    elif action == "example":
+        result = example(args.name)
     elif action == "benchmark":
         from .bench import benchmark
 

@@ -14,7 +14,7 @@ from .workflow import SCHEMA, canonical, require, simulate
 SERVICE = "valkey/8.1.13"
 SOURCE = "24276984103ce0a72b004a71d921a53553adbc9d"
 PINS = {
-    "bench": "fa00e5854929e2ac5c596a6f11dd39310283f4efeab7129c2f23649f4354aa06",
+    "bench": "99e903dd1a533d9cab81fe943ed1ad6871ec214c12302982c53c2e6b131d3ffe",
     "profile": "2b84739d9f3c0aa59fa08902b4f9c5a2d9d1e24f95998884b1fd2460d826c225",
     "witness": "2045c88d9a463c30e2deb59e753b67ba200a631a762ee70acdf0fd1b421d3ff0",
 }

@@ -74,6 +74,14 @@ header button:hover{background:#333}
 .step[aria-pressed=true] .num{color:var(--blue);font-weight:600}
 .step code{font-size:12px}
 .step:not(:last-child){border-bottom:1px solid #f2f2f2}
+.choices{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 16px}
+.choices button{border:1px solid var(--rule);font-size:13px}
+.effects{table-layout:fixed}
+.effects th:first-child{width:28%}
+.effects td{overflow-wrap:anywhere;vertical-align:top}
+.effects code{font-size:12px}
+.effects .changed{color:var(--red);font-weight:550}
+.effects .changed small{display:block;color:inherit}
 .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #eee}
 .row>:last-child{text-align:right;overflow-wrap:anywhere;min-width:0}
 .row:last-child{border-bottom:none}
@@ -123,6 +131,10 @@ footer{font-size:12px;color:var(--muted);margin:24px 0 0}
  header{margin-bottom:16px}
  .summary{grid-template-columns:1fr 1fr;gap:16px}
  .summary .stat:first-child{grid-column:1/-1}
+ .effects th:first-child{width:26%}
+ .effects code{font-size:11px}
+ #inspect .row:has(code){display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ #inspect .row:has(code) span:last-child{text-align:left}
  .stat:first-child>div{font-size:26px}
  .summary .stat small{font-size:12px}
  .card{padding:16px 12px}
@@ -164,18 +176,21 @@ const icon=d=>'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke
 const options={before:["False pass","M2 5h6l8 11M2 5h6l8-2M14 16h3v-3M14 2l3 1-2 3"],
  after:["After repair","M3 5h5l8 5H3m0 5h5l8-5m-3-3 3 3-3 3"],
  fresh:["Fresh case","M4 3h12v14H4zM7 10l2 2 4-5"],
+ uncertain:["Lost reply","M3 6a7 7 0 1 1 0 8M3 2v5h5M10 6v4l3 2"],
  study:["Benchmark","M3 17V8m6 9V3m6 14V6"],
  rules:["Rule evidence","M3 4h14v12H3zM7 8h6M7 12h4"]};
 if(panels.local)options.local=["My workflow","M3 3h14v14H3zM6 10h8"];
 let active=panels.local?"local":"before",world=0,selected=3;
+const retryPage=()=>active==="uncertain"||active==="safe-retry";
+const initialStep=()=>active==="before"||active==="after"?3:active==="fresh"?5:retryPage()?1:0;
 const service="Valkey "+proof.source.service.split("/")[1];
 $("target").textContent=service+" · Streams";
 $("source").innerHTML='<strong>Recorded evidence</strong>'+esc(proof.source.date)+' UTC<br><code>'+esc(proof.source.commit.slice(0,10))+'</code>';
 $("footer").textContent="Local report · "+service+" · Evidence dated "+proof.source.date+" · Live checks expire "+proof.expires+" UTC";
 $("nav").innerHTML='<small>Workflow evidence</small>'+Object.entries(options).map(([id,[label,d]])=>'<button data-page="'+id+'">'+icon(d)+label+'</button>').join("");
 function navigate(id){
- active=id;world=0;selected=id==="before"||id==="after"?3:0;
- document.querySelectorAll("[data-page]").forEach(b=>b.setAttribute("aria-current",b.dataset.page===id?"page":"false"));
+ active=id;world=id==="uncertain"?1:0;selected=initialStep();
+ document.querySelectorAll("[data-page]").forEach(b=>b.setAttribute("aria-current",b.dataset.page===(retryPage()?"uncertain":id)?"page":"false"));
  render();
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)navigate(b.dataset.page)});
@@ -202,7 +217,7 @@ function drawStep(){
  const e=left.events[selected], other=right?.events[selected];
  const prefix=!!e.state;
  if(prefix)chart(left,right);
- const side=ev=>ev.clock_ms!==undefined?ev.clock_ms+" ms":ev.route||("ok" in ev?(ev.ok?"Matched":"Mismatch"):ev.reply?.timeout?"Timeout":ev.reply===null?"Empty":"Reply");
+ const side=ev=>ev.clock_ms!==undefined?ev.clock_ms+" ms":({then:"Matched",else:"Otherwise",on_timeout:"Timeout"})[ev.route]||("ok" in ev?(ev.ok?"Matched":"Mismatch"):ev.reply===null?"Empty":"Reply");
  $("steps").innerHTML=left.events.map((ev,i)=>'<button aria-pressed="'+(i===selected)+'" class="step" data-index="'+i+'"><span class="num">'+String(i+1).padStart(2,"0")+'</span><code>'+esc(ev.send?.[0]||"CLOCK")+'</code><span class="side">'+esc(side(ev))+'</span></button>').join("");
  let s='<h2>Step '+(selected+1)+'</h2><p><code>'+esc(e.send?.join(" ")||"Advance logical time")+'</code></p>';
  s+=row("Client saw","<code>"+fmt(e.reply??(e.clock_ms===undefined?null:e.clock_ms))+"</code>");
@@ -210,14 +225,36 @@ function drawStep(){
    const a=e.state.pending[0]?.[2]??0,b=other.state.pending[0]?.[2]??0;
    s+=row("Deliveries offline",'<b class="'+(a!==b?'bad':'')+'">'+a+'</b>')+row("Deliveries in Valkey","<b>"+b+"</b>");
    if(selected===3)s+='<p class="note">The ID is still pending. Its payload is gone, so Valkey returns null and leaves the count unchanged.</p>';
- }else if(other)s+=row("Valkey returned","<code>"+fmt(other.reply??null)+"</code>");
+ }else if(other)s+=row("Reference client saw","<code>"+fmt(other.reply??null)+"</code>");
+ if("expected" in e)s+=row("Expected reply","<code>"+fmt(e.expected)+"</code>");
+ if(e.route==="on_timeout")s+='<p class="note">The client cannot tell whether Valkey processed this request.</p>';
+ if(active==="fresh"&&selected===5)s+='<p class="note">'+(left.loss==="before"?"The amber job is still present. Retry the delete.":"Only the jade job remains. Skip the retry.")+'</p>';
+ if(retryPage()&&selected===1){
+   const why=active==="uncertain"?(left.loss==="after"?"The first write committed. A blind retry creates a second order.":"The first write never arrived. The retry creates one order."):(left.loss==="after"?"The order is already in the stream. The client skips the retry.":"The stream is empty. The client sends the order once.");
+   s+='<p class="note">'+why+'</p>';
+ }
  $("inspect").innerHTML=s+detail("Full step",other?{offline:e,reference:other}:e);
+}
+function effects(left,right){
+ const label={entries:"Entries",pending:"Pending",cursor:"Cursor",forbidden_jobs:"Forbidden jobs",forbidden_pending:"Forbidden IDs"};
+ function display(check,expected){
+   const v=expected?check.expected:check.observed;
+   if(typeof v==="string")return "<code>"+esc(v)+"</code>";
+   if(!v.length)return "None";
+   return v.map(item=>"<code>"+esc(Array.isArray(item)?item.join(" · "):item)+"</code>").join("<br>");
+ }
+ const cell=check=>'<td class="'+(check.ok?'':'changed')+'">'+display(check,false)+(check.ok?'':'<small>Mismatch</small>')+'</td>';
+ const body=left.checks.map((c,i)=>'<tr><td>'+esc(label[c.check])+'</td><td>'+display(c,true)+'</td>'+cell(c)+(right?cell(right.checks[i]):'')+'</tr>').join("");
+ return '<section class="card section"><table class="effects"><caption>Terminal effects</caption><thead><tr><th>Effect</th><th>Expected</th><th>Offline</th>'+(right?'<th>Valkey</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table>'+
+ '<p class="fine">Pending rows show the ID, owner and delivery count.</p>'+detail("Complete result",panels[active])+'</section>';
 }
 function timeline(){
  const item=panels[active], left=item.offline.worlds[world], right=item.reference?.worlds[world];
  const headlines={before:["The reply matched. The count changed.","A history read after deletion made the old model report one extra delivery."],
  after:["The repaired check catches the failure.","An empty payload leaves the pending delivery count unchanged. The original workflow still expects two."],
  fresh:["Two messages, one deleted payload.","A lost delete response triggers a readback. Only the surviving message records another delivery."],
+ uncertain:["One timeout, two possible outcomes.","A blind retry can publish the order twice. Switch the loss point to follow both paths."],
+ "safe-retry":["Check the stream before retrying.","Reading the stream lets this single writer avoid a duplicate in either loss scenario."],
  local:["Local workflow",item.workflow]};
  const [heading,copy]=headlines[active];
  let control=active==="before"?'<button id="next">See repair →</button>':active==="after"?'<button id="next">Check fresh case →</button>':"";
@@ -225,25 +262,31 @@ function timeline(){
  let s='<header><div><h1>'+esc(heading)+'</h1><p>'+esc(copy)+'</p></div>'+control+'</header>';
  if(!left){$("screen").innerHTML=s+'<div class="card"><h2>Unsupported</h2><p>'+esc(item.offline.reason)+'</p></div>';return}
  const diff=item.first_divergence;
- s+='<section class="summary">'+stat("Offline verdict",status(item.offline.verdict),active==="before"?"Before repair":active==="local"?"All reachable paths":"After repair");
- if(right)s+=stat("Reference verdict",status(item.reference.verdict),service)+stat("First difference",diff?"Step "+diff.step:"None",diff?"Pending deliveries":"All checked effects match");
+ s+='<section class="summary">'+stat("Offline verdict",status(item.offline.verdict),active==="before"?"Before repair":(active==="local"||retryPage())?"All reachable paths":"After repair");
+ if(retryPage())s+=stat("Selected path",status(left.verdict),left.loss==="after"?"Lost after commit":"Lost before send")+stat("Valkey path",status(right.verdict),right.state.entries.length+" "+(right.state.entries.length===1?"order":"orders"));
+ else if(right)s+=stat("Reference verdict",status(item.reference.verdict),service)+stat("First difference",diff?"Step "+diff.step:"None",diff?"Pending deliveries":"Both systems agree");
  else s+=stat("Selected path",status(left.verdict),left.loss==="none"?"No response loss":left.loss+" dispatch")+stat("Reference","—","No recorded comparison");
  s+='</section>';
- if(item.offline.reason)s+='<p class="note">'+esc(item.offline.reason)+'</p>';
+ if(retryPage())s+='<div class="choices" role="group" aria-label="Retry policy">'+[["uncertain","Blind retry"],["safe-retry","Read before retry"]].map(([id,label])=>'<button data-policy="'+id+'" aria-pressed="'+(id===active)+'">'+label+'</button>').join("")+'</div>';
+ else if(item.offline.reason)s+='<p class="note">'+esc(item.offline.reason)+'</p>';
  if(left.events[0].state)s+='<section class="card"><div class="spread"><h2>Pending deliveries · <code>1000-0</code></h2><div class="key"><span>Offline</span><span>Valkey</span></div></div><div class="chart" id="plot"></div></section>';
  s+='<div class="split"><section class="card"><div class="spread"><h2>Client path</h2><small>'+left.events.length+' steps</small></div><div id="steps" class="list"></div></section><section id="inspect" class="card" aria-live="polite"></section></div>';
- s+='<section class="card section"><h2>Terminal effects</h2>'+left.checks.map(c=>row(c.check.replaceAll("_"," "),c.ok?'Matched':'<b class="bad">Mismatch</b>')).join("")+detail("Required and forbidden effects",left.checks)+detail("Complete result",item)+'</section>';
+ s+=effects(left,right);
  $("screen").innerHTML=s;
  drawStep();
  $("steps").onclick=e=>{const b=e.target.closest("button");if(b){selected=Number(b.dataset.index);drawStep();$("steps").children[selected].focus({preventScroll:true})}};
  if($("next"))$("next").onclick=()=>navigate(active==="before"?"after":"fresh");
- if($("world"))$("world").onchange=e=>{world=Number(e.target.value);selected=0;timeline();$("world").focus({preventScroll:true})};
+ if($("world"))$("world").onchange=e=>{world=Number(e.target.value);selected=initialStep();timeline();$("world").focus({preventScroll:true})};
+ document.querySelectorAll("[data-policy]").forEach(b=>b.onclick=()=>{
+   active=b.dataset.policy;selected=initialStep();timeline();
+   document.querySelector('[data-policy="'+active+'"]').focus({preventScroll:true});
+ });
 }
 function benchmark(){
  const r=study.risk,m=study.primary;
  const methods=Object.entries(study.across_seeds).map(([k,v])=>[title(k),v.passes.mean,v.abstentions.mean,v.adverse.mean]);
  methods.sort((a,b)=>b[1]-a[1]);
- Object.entries(study.benchmarks).forEach(([k,v])=>methods.push([k==="spec"?"Spec only":title(k),v.passes,v.abstentions,v.adverse]));
+ Object.entries(study.benchmarks).forEach(([k,v])=>methods.push([k==="spec"?"Spec only":k==="fakeredis"?"fakeredis":title(k),v.passes,v.abstentions,v.adverse]));
  const table=methods.map(([k,p,a,b])=>'<tr><td>'+k+'</td><td>'+p+'</td><td>'+a+'</td><td>'+b+'</td><td>'+pct(p/m.n)+'<span class="bar"><i style="width:'+pct(p/m.n)+'"></i></span></td></tr>').join("");
  $("screen").innerHTML='<header><div><h1>Which passes held up?</h1><p>'+m.n+' sampled workflows across publishing, recovery and cleanup. Synthetic workloads only.</p></div></header>'+
  '<section class="summary">'+stat("Risk upper bound",pct(r.upper),"95% one-sided, fixed frame")+stat("Adverse passes",m.adverse+" / "+m.passes,"Observed in sample")+stat("Pass yield",pct(m.yield),m.abstentions+" unsupported")+'</section>'+

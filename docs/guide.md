@@ -1,5 +1,22 @@
 # Using Replica
 
+## From a release
+
+Download the wheel or `replica.pyz` from [GitHub Releases](https://github.com/nazeeh111/Replica/releases).
+Check the supplied SHA-256 digest before use. Python 3.11 or later is required.
+The wheel installs the command and Python SDK. The archive runs without installation.
+
+```sh
+python3 -m pip install --no-index --no-deps replica_streams-0.1.0-py3-none-any.whl
+replica example safe-retry | replica check -
+replica example uncertain | replica check -
+```
+
+The second check deliberately exits 2. With the archive, replace `replica` by
+`python3 -I -S replica.pyz`. Available examples are `safe-retry`, `blind-retry`,
+`uncertain`, `missing-payload` and `redelivery`. In Python use
+`from replica import check, example` and `check(example("safe-retry"))`.
+
 ## The contract
 
 Each check creates an empty `jobs` stream and a `team` group at `0-0` with
@@ -104,6 +121,41 @@ a reference endpoint. Read `structuredContent.verdict`. A successful MCP exchang
 can still contain `fail` or `unsupported`. For shell agents, the JSON and exit
 code of `replica check -` carry the same decision. [Agent instructions](../integrations/replica/SKILL.md).
 
+For an installed CLI, use the following entry in a host that accepts an
+`mcpServers` configuration. Replace the command with the absolute path to
+the installed executable if the host does not inherit the virtual environment.
+
+```json
+{"mcpServers":{"replica":{"command":"replica","args":["agent"]}}}
+```
+
+## Compare against Valkey
+
+Use a checkout for live comparison. Supply only a synthetic workflow. No remote
+endpoint is accepted. The build downloads a pinned open-source tree and requires
+Git, make and a C compiler. Once built, the comparison stays local.
+
+```sh
+sh scripts/build-valkey.sh
+REPLICA_TRANSPORT=unix python3 -m studies.compare examples/safe-retry.json
+REPLICA_TRANSPORT=unix python3 -m studies.compare examples/uncertain.json
+```
+
+The second case returns `unsupported`. Both clients pass when the write did
+not reach the server, and both fail if the write committed before the timeout.
+The response includes independently executed paths, terminal observations,
+the first difference in each loss world, the service build and actual call counts.
+When the ordinary socket is unavailable, omit `REPLICA_TRANSPORT=unix` to use
+the local [module harness](../studies/pipe.c). The transport changes, while
+the commands still run inside Valkey.
+
+This optional diagnostic allows 138 calls at most. Two running-service controls
+precede the fixture. Per loss world it allows a group creation, up to 16 commands
+with three readbacks after each and three terminal reads. The cost is separate
+from learning or the original study. Unknown input, unavailable evidence or a
+material discrepancy between the systems withholds a pass. A successful single
+comparison never expands the calibrated scope.
+
 ## Repair lab
 
 From a checkout, the following runs offline with the Python standard library alone.
@@ -147,7 +199,8 @@ cannot extend expiry. Offline use cannot discover an unreported server upgrade.
 Declare the exact target and repeat validation on change. Hashes detect drift,
 not authorship. Historical commands replay the dated evidence even after expiry.
 
-`replica view out.html` embeds the public examples. With `--workflow case.json`
+`replica view out.html` embeds the public examples, including both retry policies
+under **Lost reply**. With `--workflow case.json`
 it also embeds client commands, replies and effects for that workflow. Keep
 those files and stdout private when needed. Export uses a fixed package file
 list with pinned evidence digests. It never collects the user's home, environment,
