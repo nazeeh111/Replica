@@ -50,3 +50,26 @@ jobs:
       - run: sh scripts/build-valkey.sh
       - name: Run the entire study again on an ordinary Valkey socket
         run: REPLICA_TRANSPORT=unix python -m studies.verify_live
+
+  offline-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate the report and test its controls in an offline browser
+        run: |
+          mkdir -p work/screens
+          python3 -m replica view work/viewer.html
+          npm install --prefix work/browser --ignore-scripts --no-save --no-audit --no-fund playwright@1.57.0
+          export NODE_PATH="$PWD/work/browser/node_modules"
+          export CHROME_BIN="$(command -v google-chrome)"
+          node scripts/viewer.cjs work/viewer.html work/screens
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: viewer-checks
+          path: work/screens/*.png
+          retention-days: 7
+          if-no-files-found: warn
