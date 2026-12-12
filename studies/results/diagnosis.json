@@ -1,0 +1,469 @@
+{
+  "before": {
+    "ack_deleted": true,
+    "delete_keeps_pending": true,
+    "missing_counts": true,
+    "noack_advances": true,
+    "noack_skips": true,
+    "null_history": true,
+    "private_history": true,
+    "redelivery_counts": true,
+    "reject_duplicate": true,
+    "remember_id": true
+  },
+  "divergence": {
+    "field": "pending",
+    "kind": "effect",
+    "offline": [
+      [
+        "1000-0",
+        "a",
+        2
+      ]
+    ],
+    "reference": [
+      [
+        "1000-0",
+        "a",
+        1
+      ]
+    ],
+    "send": [
+      "XREADGROUP",
+      "GROUP",
+      "team",
+      "a",
+      "COUNT",
+      "1",
+      "STREAMS",
+      "jobs",
+      "0"
+    ],
+    "step": 4
+  },
+  "old": {
+    "outcomes": {
+      "pass": 1
+    },
+    "schema": "replica.verdict/1",
+    "verdict": "pass",
+    "worlds": [
+      {
+        "checks": [
+          {
+            "check": "entries",
+            "expected": [],
+            "observed": [],
+            "ok": true
+          },
+          {
+            "check": "pending",
+            "expected": [
+              [
+                "1000-0",
+                "a",
+                2
+              ]
+            ],
+            "observed": [
+              [
+                "1000-0",
+                "a",
+                2
+              ]
+            ],
+            "ok": true
+          },
+          {
+            "check": "cursor",
+            "expected": "1000-0",
+            "observed": "1000-0",
+            "ok": true
+          },
+          {
+            "check": "forbidden_jobs",
+            "expected": [],
+            "observed": [],
+            "ok": true
+          }
+        ],
+        "events": [
+          {
+            "reply": "1000-0",
+            "send": [
+              "XADD",
+              "jobs",
+              "1000-*",
+              "job",
+              "parcel"
+            ],
+            "state": {
+              "cursor": "0-0",
+              "entries": [
+                [
+                  "1000-0",
+                  "parcel"
+                ]
+              ],
+              "pending": []
+            }
+          },
+          {
+            "reply": [
+              [
+                "jobs",
+                [
+                  [
+                    "1000-0",
+                    [
+                      "job",
+                      "parcel"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "send": [
+              "XREADGROUP",
+              "GROUP",
+              "team",
+              "a",
+              "COUNT",
+              "1",
+              "STREAMS",
+              "jobs",
+              ">"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [
+                [
+                  "1000-0",
+                  "parcel"
+                ]
+              ],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "reply": 1,
+            "send": [
+              "XDEL",
+              "jobs",
+              "1000-0"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "reply": [
+              [
+                "jobs",
+                [
+                  [
+                    "1000-0",
+                    null
+                  ]
+                ]
+              ]
+            ],
+            "send": [
+              "XREADGROUP",
+              "GROUP",
+              "team",
+              "a",
+              "COUNT",
+              "1",
+              "STREAMS",
+              "jobs",
+              "0"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  2
+                ]
+              ]
+            }
+          }
+        ],
+        "loss": "none",
+        "state": {
+          "cursor": "1000-0",
+          "entries": [],
+          "pending": [
+            [
+              "1000-0",
+              "a",
+              2
+            ]
+          ]
+        },
+        "verdict": "pass"
+      }
+    ]
+  },
+  "program": {
+    "expect": {
+      "cursor": "1000-0",
+      "entries": [],
+      "pending": [
+        [
+          "1000-0",
+          "a",
+          2
+        ]
+      ]
+    },
+    "forbid": {
+      "jobs": [
+        "parcel"
+      ]
+    },
+    "name": "missing-payload",
+    "steps": [
+      {
+        "send": [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "parcel"
+        ]
+      },
+      {
+        "send": [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ]
+      },
+      {
+        "send": [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ]
+      },
+      {
+        "send": [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "outcomes": {
+      "fail": 1
+    },
+    "schema": "replica.verdict/1",
+    "verdict": "fail",
+    "worlds": [
+      {
+        "checks": [
+          {
+            "check": "entries",
+            "expected": [],
+            "observed": [],
+            "ok": true
+          },
+          {
+            "check": "pending",
+            "expected": [
+              [
+                "1000-0",
+                "a",
+                2
+              ]
+            ],
+            "observed": [
+              [
+                "1000-0",
+                "a",
+                1
+              ]
+            ],
+            "ok": false
+          },
+          {
+            "check": "cursor",
+            "expected": "1000-0",
+            "observed": "1000-0",
+            "ok": true
+          },
+          {
+            "check": "forbidden_jobs",
+            "expected": [],
+            "observed": [],
+            "ok": true
+          }
+        ],
+        "events": [
+          {
+            "reply": "1000-0",
+            "send": [
+              "XADD",
+              "jobs",
+              "1000-*",
+              "job",
+              "parcel"
+            ],
+            "state": {
+              "cursor": "0-0",
+              "entries": [
+                [
+                  "1000-0",
+                  "parcel"
+                ]
+              ],
+              "pending": []
+            }
+          },
+          {
+            "reply": [
+              [
+                "jobs",
+                [
+                  [
+                    "1000-0",
+                    [
+                      "job",
+                      "parcel"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "send": [
+              "XREADGROUP",
+              "GROUP",
+              "team",
+              "a",
+              "COUNT",
+              "1",
+              "STREAMS",
+              "jobs",
+              ">"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [
+                [
+                  "1000-0",
+                  "parcel"
+                ]
+              ],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "reply": 1,
+            "send": [
+              "XDEL",
+              "jobs",
+              "1000-0"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "reply": [
+              [
+                "jobs",
+                [
+                  [
+                    "1000-0",
+                    null
+                  ]
+                ]
+              ]
+            ],
+            "send": [
+              "XREADGROUP",
+              "GROUP",
+              "team",
+              "a",
+              "COUNT",
+              "1",
+              "STREAMS",
+              "jobs",
+              "0"
+            ],
+            "state": {
+              "cursor": "1000-0",
+              "entries": [],
+              "pending": [
+                [
+                  "1000-0",
+                  "a",
+                  1
+                ]
+              ]
+            }
+          }
+        ],
+        "loss": "none",
+        "state": {
+          "cursor": "1000-0",
+          "entries": [],
+          "pending": [
+            [
+              "1000-0",
+              "a",
+              1
+            ]
+          ]
+        },
+        "verdict": "fail"
+      }
+    ]
+  }
+}

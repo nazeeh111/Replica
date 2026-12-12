@@ -1,0 +1,5 @@
+# Offline replay of saved predictions needs no packages. Only for a fresh twin run.
+fakeredis==2.41.0
+redis==7.4.1
+sortedcontainers==2.4.0
+valkey==6.2.0

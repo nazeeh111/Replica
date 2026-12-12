@@ -1,0 +1,5559 @@
+{
+  "calls": {
+    "control": 2,
+    "diagnosis": 20,
+    "training": 234
+  },
+  "probes": {
+    "cursor": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        "1000-1",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-1",
+            "b",
+            2
+          ]
+        ]
+      }
+    },
+    "delivery": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            3
+          ]
+        ]
+      }
+    },
+    "double": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        {
+          "error": "ID_ORDER"
+        },
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "drain": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        "1000-1",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-1",
+            "b",
+            1
+          ]
+        ]
+      }
+    },
+    "empty": {
+      "commands": [
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        null,
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        0,
+        0,
+        []
+      ],
+      "state": {
+        "cursor": "0-0",
+        "entries": [],
+        "pending": []
+      }
+    },
+    "expire": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [],
+        "pending": []
+      }
+    },
+    "handoff": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        null,
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            2
+          ]
+        ]
+      }
+    },
+    "later": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        "1000-1",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-1",
+            "a",
+            2
+          ]
+        ]
+      }
+    },
+    "latest": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        1,
+        "1000-1",
+        0,
+        "1000-2"
+      ],
+      "state": {
+        "cursor": "0-0",
+        "entries": [
+          [
+            "1000-1",
+            "red"
+          ],
+          [
+            "1000-2",
+            "blue"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "miss": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        0,
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        1,
+        []
+      ],
+      "state": {
+        "cursor": "0-0",
+        "entries": [],
+        "pending": []
+      }
+    },
+    "ordinary": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "orphan": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        1,
+        [
+          [
+            "jobs",
+            []
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [],
+        "pending": []
+      }
+    },
+    "owner": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "partial": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "1000-1",
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ],
+          [
+            "1000-1",
+            "b",
+            1
+          ]
+        ]
+      }
+    },
+    "pending": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        null,
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "receipt": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        null,
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        0
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "repeat": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        0,
+        []
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ]
+        ]
+      }
+    },
+    "replace": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        1,
+        "1000-1",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "1000-1",
+            [
+              "job",
+              "blue"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-1",
+            "a",
+            1
+          ]
+        ]
+      }
+    },
+    "reroute": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        {
+          "error": "ID_ORDER"
+        },
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            2
+          ]
+        ]
+      }
+    },
+    "resend": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        "1000-1",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "reserve": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        {
+          "error": "ID_ORDER"
+        },
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "restart": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        "1000-1",
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-1",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "retention": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                null
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ]
+        ]
+      }
+    },
+    "sequence": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-1"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        "1000-1",
+        1,
+        "1000-2",
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ],
+          [
+            "1000-2",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "0-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-2",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "skip": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "snapshot": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ],
+        "1000-1",
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ],
+          [
+            "1000-1",
+            [
+              "job",
+              "blue"
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "runs": {
+    "coverage-109": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "skip"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        },
+        {
+          "after": 4,
+          "before": 4,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-17": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 4,
+          "probe": "later"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-211": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "skip"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-307": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 4,
+          "probe": "receipt"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-401": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 32,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 16,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        },
+        {
+          "after": 4,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 4,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-43": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 32,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 16,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        },
+        {
+          "after": 4,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 4,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-503": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "skip"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        },
+        {
+          "after": 4,
+          "before": 4,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-601": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "skip"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-701": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 4,
+          "probe": "later"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 4,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "coverage-809": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 32,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 4,
+          "probe": "later"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "snapshot"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-109": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-17": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "pending"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-211": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "drain"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-307": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "orphan"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-401": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 1,
+          "probe": "owner"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-43": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "later"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-503": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-601": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "partial"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "repeat"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-701": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "skip"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "guided-809": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "restart"
+        },
+        {
+          "after": 1,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "reroute"
+        },
+        {
+          "after": 1,
+          "before": 1,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "cursor"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-109": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "sequence"
+        },
+        {
+          "after": 16,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 2,
+          "probe": "owner"
+        },
+        {
+          "after": 8,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 2,
+          "probe": "expire"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 1,
+          "probe": "replace"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-17": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 64,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "ordinary"
+        },
+        {
+          "after": 16,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "reroute"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "orphan"
+        },
+        {
+          "after": 4,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 3,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-211": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 16,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 5,
+          "probe": "receipt"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "skip"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "miss"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "drain"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-307": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 6,
+          "probe": "double"
+        },
+        {
+          "after": 16,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "replace"
+        },
+        {
+          "after": 4,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "skip"
+        },
+        {
+          "after": 2,
+          "before": 4,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 1,
+          "probe": "owner"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-401": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 64,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "drain"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 4,
+          "probe": "double"
+        },
+        {
+          "after": 32,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "empty"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "receipt"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-43": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 1,
+          "probe": "handoff"
+        },
+        {
+          "after": 16,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 2,
+          "probe": "latest"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "sequence"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 5,
+          "probe": "miss"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-503": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 64,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 3,
+          "probe": "resend"
+        },
+        {
+          "after": 8,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 2,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 2,
+          "probe": "restart"
+        },
+        {
+          "after": 2,
+          "before": 2,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 1,
+          "probe": "pending"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-601": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 16,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 1.38629436,
+          "new_features": 4,
+          "probe": "reroute"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "double"
+        },
+        {
+          "after": 16,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "repeat"
+        },
+        {
+          "after": 8,
+          "before": 16,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "replace"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": false,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": false,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-701": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 3,
+          "probe": "replace"
+        },
+        {
+          "after": 32,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 5,
+          "probe": "miss"
+        },
+        {
+          "after": 8,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 1.03972077,
+          "new_features": 4,
+          "probe": "later"
+        },
+        {
+          "after": 8,
+          "before": 8,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 2,
+          "probe": "skip"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": false,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": false,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    },
+    "random-809": {
+      "history": [
+        {
+          "after": 512,
+          "before": 1024,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 8,
+          "probe": "delivery"
+        },
+        {
+          "after": 64,
+          "before": 512,
+          "cost": 9,
+          "gain_nats": 1.21300757,
+          "new_features": 3,
+          "probe": "retention"
+        },
+        {
+          "after": 32,
+          "before": 64,
+          "cost": 9,
+          "gain_nats": 0.69314718,
+          "new_features": 1,
+          "probe": "handoff"
+        },
+        {
+          "after": 4,
+          "before": 32,
+          "cost": 9,
+          "gain_nats": 2.07944154,
+          "new_features": 5,
+          "probe": "reserve"
+        },
+        {
+          "after": 4,
+          "before": 4,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 4,
+          "probe": "receipt"
+        },
+        {
+          "after": 4,
+          "before": 4,
+          "cost": 9,
+          "gain_nats": -0.0,
+          "new_features": 1,
+          "probe": "cursor"
+        }
+      ],
+      "survivors": [
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": false,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": false
+        },
+        {
+          "ack_deleted": true,
+          "delete_keeps_pending": true,
+          "missing_counts": false,
+          "noack_advances": true,
+          "noack_skips": true,
+          "null_history": true,
+          "private_history": true,
+          "redelivery_counts": true,
+          "reject_duplicate": true,
+          "remember_id": true
+        }
+      ]
+    }
+  },
+  "source": {
+    "adapter_sha256": "f2c74cbe9d5624a910bec1a557a34571f688b138cb26f9a827eea51ac77ec646",
+    "binary_sha256": "585976892302d18e8556185afd5e0058dec35e08670943c8f303d1cf3544aa58",
+    "commit": "24276984103ce0a72b004a71d921a53553adbc9d",
+    "date": "2026-12-12",
+    "module_sha256": "1156942c657424e4244e2db71ce25f9963d43bf4bb6831c610bcd93ab65f5805",
+    "service": "valkey/8.1.13",
+    "spec_sha256": {
+      "xack.json": "d36c25573a6af901b47ad6c699cd81584949dbcf333cac253a220a352b41b26e",
+      "xadd.json": "229579500a5c32ebe07653328db07f032e3f6409b275e1dadcc4d94a0bfa377d",
+      "xdel.json": "d7e482d562347db7fab9aab64b58b5a8d21a0784e81b5480792aa2595f8ac26b",
+      "xgroup-create.json": "18c9b5a481a59f13531cb1811eee93f1f7d649d03f050f7155d5d44a10a2f44e",
+      "xinfo-groups.json": "28f47484740dfb8c4ca1525ef5e5b7abc759961df70b0e0ad8a7af8eb4a6ea38",
+      "xpending.json": "19fb55b68f29f78d3b2888317e414be48fd431e5657b2d1e434bbb6eea68f044",
+      "xrange.json": "36eca38d76e7edef5b5575dc80c485acd1e5609ea8b984c343b2a8175584c295",
+      "xreadgroup.json": "23adf1f27e59c0acfa901a447af9bffc493dd2d9d11f043ddbe99ad77f829bb1"
+    },
+    "stream_source_sha256": "ed854f65e80df187776ce1616aaabe6555e6aad3cd2e9209e0bbc645c3c0c3eb",
+    "transport": "ValkeyModule_Call RESP2 over pipes"
+  }
+}

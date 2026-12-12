@@ -1,0 +1,913 @@
+{
+  "calibration": "ebb542a278c29e8c0b43b2ace44b9854ade1be56fd008dc6c90a0c15b1dc05e3",
+  "calls": {
+    "calibration": 830,
+    "control": 4,
+    "diagnosis": 20,
+    "training": 234
+  },
+  "frame": "4cad074cc702966c1808de953b46bffceb42f144c5c34792172bf9df6b5edccf",
+  "profile": "6fb6bee018f7e2bc358e49f03c9bbb30127f47147b45dbd4a37d100f1af16e0a",
+  "thresholds": {
+    "coverage-109": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-17": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-211": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-307": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-401": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-43": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-503": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-601": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-701": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "coverage-809": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-109": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-17": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-211": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-307": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-401": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-43": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-503": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-601": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-701": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "guided-809": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-109": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-17": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-211": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-307": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-401": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-43": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-503": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-601": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-701": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    },
+    "random-809": {
+      "cases": 40,
+      "ceiling": 16,
+      "curve": [
+        {
+          "adverse": 0,
+          "ceiling": 6,
+          "decisive": 4,
+          "passes": 2
+        },
+        {
+          "adverse": 0,
+          "ceiling": 9,
+          "decisive": 16,
+          "passes": 8
+        },
+        {
+          "adverse": 0,
+          "ceiling": 12,
+          "decisive": 28,
+          "passes": 14
+        },
+        {
+          "adverse": 0,
+          "ceiling": 16,
+          "decisive": 40,
+          "passes": 20
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "calibration": {
+    "cases": 40,
+    "ceiling": 16,
+    "curve": [
+      {
+        "adverse": 0,
+        "ceiling": 6,
+        "decisive": 4,
+        "passes": 2
+      },
+      {
+        "adverse": 0,
+        "ceiling": 9,
+        "decisive": 16,
+        "passes": 8
+      },
+      {
+        "adverse": 0,
+        "ceiling": 12,
+        "decisive": 28,
+        "passes": 14
+      },
+      {
+        "adverse": 0,
+        "ceiling": 16,
+        "decisive": 40,
+        "passes": 20
+      }
+    ]
+  },
+  "calls": 54,
+  "expires": "2027-03-12",
+  "history": [
+    {
+      "after": 512,
+      "before": 1024,
+      "cost": 9,
+      "gain_nats": 0.69314718,
+      "new_features": 8,
+      "probe": "delivery"
+    },
+    {
+      "after": 64,
+      "before": 512,
+      "cost": 9,
+      "gain_nats": 1.21300757,
+      "new_features": 3,
+      "probe": "retention"
+    },
+    {
+      "after": 8,
+      "before": 64,
+      "cost": 9,
+      "gain_nats": 2.07944154,
+      "new_features": 5,
+      "probe": "reserve"
+    },
+    {
+      "after": 2,
+      "before": 8,
+      "cost": 9,
+      "gain_nats": 1.03972077,
+      "new_features": 3,
+      "probe": "restart"
+    },
+    {
+      "after": 1,
+      "before": 2,
+      "cost": 9,
+      "gain_nats": 0.69314718,
+      "new_features": 3,
+      "probe": "partial"
+    },
+    {
+      "after": 1,
+      "before": 1,
+      "cost": 9,
+      "gain_nats": -0.0,
+      "new_features": 2,
+      "probe": "pending"
+    }
+  ],
+  "method": "guided-17",
+  "observations": {
+    "delivery": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            3
+          ]
+        ]
+      }
+    },
+    "partial": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "blue"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "b",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "1000-1",
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-1",
+                [
+                  "job",
+                  "blue"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-1",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ],
+          [
+            "1000-1",
+            "blue"
+          ]
+        ],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ],
+          [
+            "1000-1",
+            "b",
+            1
+          ]
+        ]
+      }
+    },
+    "pending": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        null,
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "reserve": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-0",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "NOACK",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XRANGE",
+          "jobs",
+          "-",
+          "+"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        {
+          "error": "ID_ORDER"
+        },
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            []
+          ]
+        ],
+        [
+          [
+            "1000-0",
+            [
+              "job",
+              "red"
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-0",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "restart": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XACK",
+          "jobs",
+          "team",
+          "1000-0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        "1000-1",
+        1
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [
+          [
+            "1000-1",
+            "red"
+          ]
+        ],
+        "pending": []
+      }
+    },
+    "retention": {
+      "commands": [
+        [
+          "XADD",
+          "jobs",
+          "1000-*",
+          "job",
+          "red"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          ">"
+        ],
+        [
+          "XDEL",
+          "jobs",
+          "1000-0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ],
+        [
+          "XREADGROUP",
+          "GROUP",
+          "team",
+          "a",
+          "COUNT",
+          "1",
+          "STREAMS",
+          "jobs",
+          "0"
+        ]
+      ],
+      "replies": [
+        "1000-0",
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                [
+                  "job",
+                  "red"
+                ]
+              ]
+            ]
+          ]
+        ],
+        1,
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "jobs",
+            [
+              [
+                "1000-0",
+                null
+              ]
+            ]
+          ]
+        ]
+      ],
+      "state": {
+        "cursor": "1000-0",
+        "entries": [],
+        "pending": [
+          [
+            "1000-0",
+            "a",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "rule_evidence": {
+    "ack_deleted": "restart",
+    "delete_keeps_pending": "retention",
+    "missing_counts": "retention",
+    "noack_advances": "reserve",
+    "noack_skips": "reserve",
+    "null_history": "retention",
+    "private_history": "partial",
+    "redelivery_counts": "delivery",
+    "reject_duplicate": "reserve",
+    "remember_id": "restart"
+  },
+  "rules": {
+    "ack_deleted": true,
+    "delete_keeps_pending": true,
+    "missing_counts": false,
+    "noack_advances": true,
+    "noack_skips": true,
+    "null_history": true,
+    "private_history": true,
+    "redelivery_counts": true,
+    "reject_duplicate": true,
+    "remember_id": true
+  },
+  "schema": "replica.profile/1",
+  "source": {
+    "adapter_sha256": "f2c74cbe9d5624a910bec1a557a34571f688b138cb26f9a827eea51ac77ec646",
+    "binary_sha256": "585976892302d18e8556185afd5e0058dec35e08670943c8f303d1cf3544aa58",
+    "commit": "24276984103ce0a72b004a71d921a53553adbc9d",
+    "date": "2026-12-12",
+    "module_sha256": "1156942c657424e4244e2db71ce25f9963d43bf4bb6831c610bcd93ab65f5805",
+    "service": "valkey/8.1.13",
+    "spec_sha256": {
+      "xack.json": "d36c25573a6af901b47ad6c699cd81584949dbcf333cac253a220a352b41b26e",
+      "xadd.json": "229579500a5c32ebe07653328db07f032e3f6409b275e1dadcc4d94a0bfa377d",
+      "xdel.json": "d7e482d562347db7fab9aab64b58b5a8d21a0784e81b5480792aa2595f8ac26b",
+      "xgroup-create.json": "18c9b5a481a59f13531cb1811eee93f1f7d649d03f050f7155d5d44a10a2f44e",
+      "xinfo-groups.json": "28f47484740dfb8c4ca1525ef5e5b7abc759961df70b0e0ad8a7af8eb4a6ea38",
+      "xpending.json": "19fb55b68f29f78d3b2888317e414be48fd431e5657b2d1e434bbb6eea68f044",
+      "xrange.json": "36eca38d76e7edef5b5575dc80c485acd1e5609ea8b984c343b2a8175584c295",
+      "xreadgroup.json": "23adf1f27e59c0acfa901a447af9bffc493dd2d9d11f043ddbe99ad77f829bb1"
+    },
+    "stream_source_sha256": "ed854f65e80df187776ce1616aaabe6555e6aad3cd2e9209e0bbc645c3c0c3eb",
+    "transport": "ValkeyModule_Call RESP2 over pipes"
+  }
+}

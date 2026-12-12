@@ -79,3 +79,21 @@ least 25% in each stratum. Suppress break-even below supported risk or coverage.
 Estimate call break-even only under stated adoption and fallback assumptions. Failures
 and abstentions fall back to the reference. This is a count of calls, not measured
 time, money or the cost of missed bugs. Report material deviations and retest after fixes.
+
+## Execution notes before test readback
+
+The local runtime denied both Unix and TCP listeners. The collection transport therefore
+uses the unchanged server binary with an in-process test module, loaded before listener
+initialization with port zero and persistence disabled. Each ValkeyModule_Call invokes
+a native command. The observer issues its own calls through the same pipe. This tests
+state semantics, including suppressed responses, without testing packet loss or the
+network stack. See studies/pipe.c. The Unix-socket harness is retained for a second
+transport check. Both unsuccessful listener attempts ended before functional calls.
+
+Dry runs on the candidate models and fakeredis were used to test the generator, including
+a fix for two identical command trees detected before the draw. Those runs are not
+reference observations. The sample is random over this authored finite frame only.
+The diagnostic captured prefix readbacks. Its 20 calls are excluded from learning.
+The learning cache was shared by 30 fixed policy/seed combinations (234 unique calls).
+The calibrated primary limit is 16. The model digest, frame digest, random draw and
+per-policy thresholds are saved under studies/results before reference test collection.
