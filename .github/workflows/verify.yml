@@ -20,6 +20,9 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m studies.report
       - run: python -m replica demo
+      - run: python -m scripts.check_distribution
+      - if: github.ref == 'refs/tags/v0.1.0'
+        run: python -m scripts.check_distribution --source
 
   isolated-export:
     runs-on: ubuntu-24.04
