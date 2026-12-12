@@ -28,9 +28,9 @@ def encode(value, *, nested=False):
 
 def error(message):
     if message.startswith("BUSYGROUP"):
-        return BUSY
+        return BUSY.copy()
     if "ID specified in XADD is equal or smaller" in message:
-        return ID_ERROR
+        return ID_ERROR.copy()
     raise Unsupported("unrecognized service error")
 
 

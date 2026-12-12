@@ -7,6 +7,7 @@ import socketserver
 import threading
 from collections import Counter
 from contextlib import contextmanager
+from copy import deepcopy
 
 from .evidence import SERVICE, profile, validity
 from .streams import CREATE, GROUPS, PENDING, Rules, Stream, Unsupported, pair
@@ -23,7 +24,8 @@ class Replica:
     """A local simulator with 16 mutually isolated databases and no upstream."""
 
     def __init__(self, *, target=SERVICE, control=None):
-        self._proof = profile(target, control)
+        self._control = deepcopy(control)
+        self._proof = profile(target, self._control)
         self._rules = Rules(**self._proof["rules"])
         self._lock = threading.Lock()
         self._dbs = {}
@@ -46,6 +48,7 @@ class Replica:
     def advance(self, ms, db=0):
         require(type(ms) is int and 0 <= ms <= 86400000, "advance 0–86400000 milliseconds")
         with self._lock:
+            validity(self._proof, SERVICE, self._control)
             return self._advance(self._stream(db), ms)
 
     @staticmethod
@@ -60,7 +63,7 @@ class Replica:
         require(cmd and all(isinstance(a, str) for a in cmd), "expected command tokens")
         cmd[0] = cmd[0].upper()
         with self._lock:
-            validity(self._proof, SERVICE)
+            validity(self._proof, SERVICE, self._control)
             state = self._stream(db)
             match cmd:
                 case ["PING"]:

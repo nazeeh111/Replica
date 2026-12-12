@@ -9,7 +9,7 @@ from replica import Unsupported, check, profile
 from replica.repair import demonstration, repair, run_lab
 from replica.streams import RANGE
 from replica.workflow import divergence, observe, parse
-from studies.design import ack
+from studies.design import ack, add
 from studies.workloads import branch, program, send
 
 
@@ -18,6 +18,35 @@ def example(name):
 
 
 class Workflows(unittest.TestCase):
+    def test_tick_cannot_hide_divergence(self):
+        from replica.evidence import load_data
+        from replica.streams import Rules, Stream
+        from replica.workflow import simulate
+
+        data = load_data("witness")["diagnosis"]
+        case = data["program"]
+        case["steps"].append({"advance_ms": 1})
+
+        def run(rules):
+            return simulate(case, lambda: Stream(Rules(**rules)), snapshots=True)["worlds"][0]
+
+        diff = divergence(run(data["before"]), run(profile()["rules"]))
+        self.assertEqual(diff["step"], 4)
+        self.assertEqual(diff["send"][0], "XREADGROUP")
+
+    def test_mutating_an_error_cannot_create_a_false_pass(self):
+        case = program([send(add("a", "1-0")), send(add("a", "1-0"))], [["1-0", "a"]], [], "0-0")
+        first = check(case)
+        self.assertEqual(first["verdict"], "fail")
+        first["worlds"][0]["events"][1]["reply"].clear()
+        first["worlds"][0]["events"][0]["send"].clear()
+        first["worlds"][0]["checks"][0]["expected"].clear()
+        self.assertEqual(case["steps"][0]["send"], add("a", "1-0"))
+        self.assertEqual(case["expect"]["entries"], [["1-0", "a"]])
+        second = check(case)
+        self.assertEqual(second["verdict"], "fail")
+        self.assertEqual(second["worlds"][0]["events"][1]["reply"], {"error": "ID_ORDER"})
+
     def test_examples(self):
         for name, verdict in [
             ("safe-retry", "pass"),

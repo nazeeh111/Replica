@@ -31,7 +31,7 @@ class Handwritten:
                 t = int(key[:-2])
                 key = f"{t}-{seq + 1 if ms == t else 0}"
             if pair(key) <= pair(self.last):
-                return ID_ERROR
+                return ID_ERROR.copy()
             self.q[key] = cmd[4]
             self.last = key
             return key

@@ -101,7 +101,7 @@ class Stream:
         validate(cmd, internal=True)
         if cmd == CREATE:
             if self.created:
-                return BUSY
+                return BUSY.copy()
             self.created = True
             return "OK"
         if cmd == RANGE:
@@ -148,7 +148,7 @@ class Stream:
         if pair(ident) <= (high_ms, high_seq):
             if not self.rules.reject_duplicate and self.entries.get(ident) == value:
                 return ident
-            return ID_ERROR
+            return ID_ERROR.copy()
         self.entries[ident] = value
         self.high = ident
         return ident

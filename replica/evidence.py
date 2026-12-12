@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from datetime import UTC, date, datetime
 from hashlib import sha256
 from importlib.resources import files
@@ -71,6 +72,8 @@ def check(program, *, target=SERVICE, control=None):
     """Run all reachable loss worlds in fresh state. Uncertainty always takes precedence."""
     try:
         proof = profile(target, control)
+        # Returned trace commands and assertions must never alias the caller's input.
+        program = deepcopy(program)
         ceiling = proof["calibration"]["ceiling"]
         result = simulate(program, lambda: Stream(Rules(**proof["rules"])), ceiling=ceiling)
         result["workflow"] = program.get("name", "workflow")

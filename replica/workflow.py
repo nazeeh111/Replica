@@ -268,6 +268,9 @@ def divergence(left, right):
         # When prefix observations exist, trace back through the final uninterrupted mismatch.
         for index in range(len(left["events"]) - 1, -1, -1):
             a, b = left["events"][index], right["events"][index]
+            # A logical clock tick cannot modify the three observed effects.
+            if "clock_ms" in a and "clock_ms" in b:
+                continue
             if "state" not in a or "state" not in b or a["state"][field] == b["state"][field]:
                 break
             diff.update(step=index + 1, send=a["send"])

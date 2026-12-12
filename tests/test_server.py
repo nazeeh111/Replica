@@ -1,8 +1,10 @@
 import io
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from unittest.mock import patch
 
-from replica import Replica, Unsupported, wire
+from replica import Replica, Unsupported, profile, wire
 from replica.streams import CREATE, ID_ERROR, PENDING, RANGE
 from studies.design import ack, add, delete, read
 
@@ -10,6 +12,33 @@ from studies.design import ack, add, delete, read
 class Server(unittest.TestCase):
     def setUp(self):
         self.engine = Replica()
+
+    def test_long_running_control_is_invalid_on_rollback(self):
+        data = profile()
+        control = {k: data["source"][k] for k in ("service", "commit")}
+        control.update(date="2026-12-15", observations=data["observations"])
+        with patch("replica.evidence.today", return_value=date(2026, 12, 16)):
+            engine = Replica(control=control)
+            self.assertEqual(engine.command("PING"), "PONG")
+        control["date"] = "2026-12-12"
+        with patch("replica.evidence.today", return_value=date(2026, 12, 13)):
+            with self.assertRaises(Unsupported):
+                engine.command(*CREATE)
+            with self.assertRaises(Unsupported):
+                engine.advance(1)
+
+    def test_mutable_error_replies_are_not_shared(self):
+        cmd = add("new", "17-3")
+        for db in (0, 7):
+            c = self.engine.command
+            c(*CREATE, db=db)
+            c(*cmd, db=db)
+            for command, name in [(CREATE, "BUSYGROUP"), (cmd, "ID_ORDER")]:
+                reply = c(*command, db=db)
+                self.assertEqual(reply, {"error": name})
+                wire.decode(io.BytesIO(wire.encode(reply))).clear()
+                reply.clear()
+                self.assertEqual(c(*command, db=db), {"error": name})
 
     def test_namespace_clock_allocator_reset(self):
         for db in (0, 1):

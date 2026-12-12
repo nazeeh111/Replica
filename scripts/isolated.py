@@ -1,5 +1,6 @@
 """Run in a fresh empty directory with an installed wheel and no network interfaces up."""
 
+import errno
 import hashlib
 import json
 import os
@@ -37,7 +38,12 @@ assert [name for _, name in socket.if_nameindex()] == ["lo"]
 links = json.loads(subprocess.check_output(["ip", "-j", "link", "show"]))
 assert len(links) == 1 and links[0]["ifname"] == "lo"
 assert "UP" not in links[0]["flags"] and links[0]["operstate"] == "DOWN"
-assert len(Path("/proc/net/route").read_text().splitlines()) == 1
+# Inspect this namespace's routing tables, independent of procfs formatting.
+for family in ("-4", "-6"):
+    assert not subprocess.check_output(["ip", family, "route", "show", "default"]).strip()
+# A UDP connect resolves a route without sending a datagram. Use TEST-NET-1.
+with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+    assert probe.connect_ex(("192.0.2.1", 9)) in {errno.ENETUNREACH, errno.EHOSTUNREACH}
 assert set(os.environ) <= {"PATH", "HOME", "LANG", "LC_CTYPE", "PYTHONUTF8"}
 assert not list(Path.home().iterdir())
 assert not list(Path.cwd().iterdir())
@@ -52,6 +58,30 @@ Path.home().joinpath("unused").write_bytes(dummy)
 export("replica.pyz")
 with zipfile.ZipFile("replica.pyz") as z:
     hashes = json.loads(z.read("SHA256.json"))
+    inventory = {
+        "__main__.py",
+        "replica/__init__.py",
+        "replica/__main__.py",
+        "replica/agent.py",
+        "replica/bench.py",
+        "replica/cli.py",
+        "replica/evidence.py",
+        "replica/export.py",
+        "replica/repair.py",
+        "replica/server.py",
+        "replica/streams.py",
+        "replica/viewer.py",
+        "replica/wire.py",
+        "replica/workflow.py",
+        "replica/viewer.html",
+        "replica/data/profile.json",
+        "replica/data/witness.json",
+        "replica/data/bench.json",
+        "replica/data/Geist.woff2",
+        "replica/data/OFL.txt",
+        "replica/data/NOTICE",
+    }
+    assert hashes.keys() == inventory
     assert sorted(z.namelist()) == sorted([*hashes, "SHA256.json"])
     for name, expected in hashes.items():
         data = z.read(name)
