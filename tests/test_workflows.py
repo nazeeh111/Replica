@@ -58,6 +58,67 @@ class Workflows(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(check(example(name))["verdict"], verdict)
 
+    def test_unreached_timeout_is_one_ordinary_path(self):
+        from replica.evidence import load_data
+        from replica.streams import Rules, Stream
+        from replica.workflow import simulate
+
+        built = []
+        rules = Rules(**load_data("profile")["rules"])
+
+        def fresh():
+            built.append(Stream(rules))
+            return built[-1]
+
+        for loss in ("before", "after", "either"):
+            for reached in (False, True):
+                for passes in (True, False):
+                    with self.subTest(loss=loss, reached=reached, passes=passes):
+                        built.clear()
+                        delayed = {"send": RANGE, "loss": loss, "on_timeout": [{"advance_ms": 5}]}
+                        branch = {"send": RANGE, "if_reply": [], "then": [], "else": []}
+                        branch["then" if reached else "else"].append(delayed)
+                        request = {
+                            "steps": [branch],
+                            "expect": {
+                                "entries": [],
+                                "pending": [],
+                                "cursor": "0-0" if passes else "2-0",
+                            },
+                        }
+                        scheduled = ["before", "after"] if loss == "either" else [loss]
+                        exercised = scheduled if reached else ["none"]
+                        result = simulate(request, fresh, snapshots=True)
+                        paths = result["worlds"]
+                        expected = "pass" if passes else "fail"
+                        self.assertEqual(result["verdict"], expected)
+                        self.assertEqual(result["outcomes"], {expected: len(exercised)})
+                        self.assertEqual([w["loss"] for w in paths], exercised)
+                        self.assertEqual(len(built), len(paths))
+                        self.assertEqual(
+                            result.get("unreached_loss"), None if reached else scheduled
+                        )
+                        for world in paths:
+                            timeouts = [
+                                e for e in world["events"] if e.get("route") == "on_timeout"
+                            ]
+                            self.assertEqual(len(timeouts), int(reached))
+                        # Caller-facing SDK must retain the same exercised worlds.
+                        sdk = check(request)
+                        self.assertEqual(sdk.get("unreached_loss"), result.get("unreached_loss"))
+                        self.assertEqual(sdk["outcomes"], result["outcomes"])
+
+    def test_no_loss_does_not_create_a_coverage_warning(self):
+        result = check(
+            {
+                "steps": [{"send": RANGE}],
+                "expect": {"entries": [], "pending": [], "cursor": "0-0"},
+            }
+        )
+        self.assertEqual(result["outcomes"], {"pass": 1})
+        self.assertEqual(result["worlds"][0]["loss"], "none")
+        self.assertNotIn("unreached_loss", result)
+
     def test_independent_branches(self):
         result = check(example("safe-retry"))
         before, after = result["worlds"]
@@ -128,7 +189,7 @@ class Workflows(unittest.TestCase):
     def test_incomplete_observer_abstains(self):
         for invalid in (None, [], "unavailable", [["bad"]]):
             with self.assertRaises((Unsupported, TypeError)):
-                observe(lambda cmd: invalid)
+                observe(lambda cmd, invalid=invalid: invalid)
 
     def test_offline_repair(self):
         witness = run_lab()

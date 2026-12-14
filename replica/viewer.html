@@ -261,6 +261,7 @@ function timeline(){
  if(item.offline.worlds.length>1)control='<select aria-label="Loss point" id="world">'+item.offline.worlds.map((r,i)=>'<option value="'+i+'" '+(world===i?'selected':'')+'>'+(r.loss==="before"?"Lost before send":"Lost after commit")+'</option>').join("")+'</select>';
  let s='<header><div><h1>'+esc(heading)+'</h1><p>'+esc(copy)+'</p></div>'+control+'</header>';
  if(!left){$("screen").innerHTML=s+'<div class="card"><h2>Unsupported</h2><p>'+esc(item.offline.reason)+'</p></div>';return}
+ if(item.offline.unreached_loss)s+='<p class="note"><strong>Recovery was not exercised.</strong> The client skipped the request marked for a timeout. Try a fixture that reaches that branch.</p>';
  const diff=item.first_divergence;
  s+='<section class="summary">'+stat("Offline verdict",status(item.offline.verdict),active==="before"?"Before repair":(active==="local"||retryPage())?"All reachable paths":"After repair");
  if(retryPage())s+=stat("Selected path",status(left.verdict),left.loss==="after"?"Lost after commit":"Lost before send")+stat("Valkey path",status(right.verdict),right.state.entries.length+" "+(right.state.entries.length===1?"order":"orders"));

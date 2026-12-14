@@ -15,6 +15,7 @@ TOOL = {
         "Check a bounded Valkey Streams workflow in fresh local state. A verdict of unsupported "
         "requires a real service check. Supply a steps array of {send: [tokens]} with optional "
         "expect or if_reply/then/else. For loss before, after or either, give on_timeout steps. "
+        "If unreached_loss is present, the client skipped that request. Recovery was not tested. "
         "Use stream jobs and group team. The expect object is the exact terminal state with "
         "entries [[id,job]], pending [[id,owner,count]], cursor string. No secrets or live URLs."
     ),
