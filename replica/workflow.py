@@ -221,7 +221,7 @@ def execute(program: dict, backend, loss: str, *, snapshots=False) -> dict:
     checks = effects(program, state)
     passed = all(e.get("ok", True) for e in events + checks)
     return {
-        "loss": loss,
+        "loss": loss if any(e.get("route") == "on_timeout" for e in events) else "none",
         "verdict": "pass" if passed else "fail",
         "events": events,
         "state": state,
@@ -243,9 +243,16 @@ def reduce_worlds(worlds, *, reason="unresolved behavior changes the verdict"):
 def simulate(program, factory, *, ceiling=32, snapshots=False):
     length, choices = prepare(program)
     require(length <= ceiling, "workflow exceeds calibrated horizon")
-    return reduce_worlds(
-        [execute(program, factory(), loss, snapshots=snapshots) for loss in choices]
-    )
+    worlds = []
+    for loss in choices:
+        world = execute(program, factory(), loss, snapshots=snapshots)
+        if loss != "none" and world["loss"] == "none":
+            # There is at most one fault. Until its request is reached, the
+            # two schedules share the same deterministic execution prefix.
+            require(not worlds, "execution changed before the scheduled timeout")
+            return {**reduce_worlds([world]), "unreached_loss": list(choices)}
+        worlds.append(world)
+    return reduce_worlds(worlds)
 
 
 def divergence(left, right):

@@ -49,8 +49,10 @@ Use `loss` with an `on_timeout` list for a missing response. `before` suppresses
 dispatch. `after` lets the command complete and hides the reply. `either` runs both
 from equivalent fresh fixtures. The client sees the same timeout in both worlds.
 A pass in one and failure in another yields `unsupported`. A timeout alone never
-means the write failed. Faults are deterministic injections at the response
-boundary. They make no claim about real network delivery or concurrent races.
+means the write failed. The viewer labels these schedules **Before processing**
+and **After processing**. A processed command may only read the queue or return
+an error such as `ID_ORDER`. Compare terminal effects to see what changed.
+Faults are deterministic injections at the response boundary. They make no claim about real network delivery or concurrent races.
 
 | Operation | Workflow subset |
 | --- | --- |
@@ -73,6 +75,52 @@ the group's last delivered ID. Extra or missing effects fail. The optional
 `forbid.jobs` and `forbid.pending` name forbidden job values and pending IDs.
 The observer reads XRANGE, extended XPENDING and XINFO GROUPS after execution.
 Idle times and heuristic lag fields do not enter the verdict.
+
+### Did the timeout actually happen?
+
+A timeout statement can sit inside a branch the client never takes. Check
+`worlds[].loss` and the `on_timeout` event before treating a pass as evidence
+about retry behavior. In current source, a skipped request yields one ordinary
+path with `loss: "none"`. The optional `unreached_loss` array names the
+schedules that could not occur. If the workflow has no timeout statement, that
+array is absent.
+
+Try this from the source checkout without a service.
+
+```sh
+python3 -m replica check - <<'JSON'
+{
+  "steps": [{
+    "send": ["XRANGE", "jobs", "-", "+"],
+    "if_reply": [],
+    "then": [],
+    "else": [{
+      "send": ["XRANGE", "jobs", "-", "+"],
+      "loss": "either",
+      "on_timeout": [{"advance_ms": 5}]
+    }]
+  }],
+  "expect": {"entries": [], "pending": [], "cursor": "0-0"}
+}
+JSON
+```
+
+The empty stream matches `[]`. The client takes `then` and skips the request
+in `else`. Expect `"outcomes":{"pass":1}` and `"unreached_loss":["before","after"]`.
+The pass applies only to the path that ran. To exercise the timeout handler,
+move the second request to the matching arm. Both schedules now reach the
+request and count separately even though they finish with the same queue.
+
+The [Valkey pending entries](https://valkey.io/commands/xpending/) and
+[read-group semantics](https://valkey.io/commands/xreadgroup/) describe the
+state checked after execution. As with [ambiguous retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/),
+a timeout alone cannot tell you which operation reached the service.
+The simulator can distinguish those schedules only after the marked request
+is reached. In this deterministic one-loss model the prefix before it is shared.
+
+Tagged v0.1.0 files keep their original behavior. They may label an unvisited
+timeout with its planned point. Use the source checkout for the explicit
+coverage distinction.
 
 ## Python and stock clients
 

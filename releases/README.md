@@ -6,7 +6,7 @@ the exact files in the tagged tree. The wheel and archive were built from
 [the tested runtime](https://github.com/nazeeh111/Replica/commit/f412532dd363f48a686badd09931e70c36690883).
 SHA-256 checks detect changes. They do not authenticate the publisher.
 
-From this repository, verify the release before installing. On macOS or Linux
+From a checkout of the v0.1.0 tag, compare all files to their original source. On macOS or Linux
 with shasum, the manifest can also be checked separately.
 
 ```sh

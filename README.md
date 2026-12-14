@@ -53,6 +53,11 @@ python -I -S replica.pyz benchmark
 | [fail](examples/blind-retry.json) | 1 | Inspect the mismatched reply or effect. |
 | [unsupported](examples/uncertain.json) | 2 | Run against a real disposable instance. Never silently promote to pass. |
 
+**Check which branch ran.** A conditional can skip the request chosen for a
+timeout. Current source reports one ordinary path and lists the missed schedules
+in `unreached_loss`. A pass on that path leaves recovery untested.
+[Run a conditional example](docs/guide.md#did-the-timeout-actually-happen).
+
 Use **Lost reply** in the viewer to compare a blind retry with reading the stream
 first. The [comparison command](docs/guide.md#compare-against-valkey) runs a
 synthetic workflow on both systems and traces the first consequential difference.
