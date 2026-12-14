@@ -49,8 +49,10 @@ Use `loss` with an `on_timeout` list for a missing response. `before` suppresses
 dispatch. `after` lets the command complete and hides the reply. `either` runs both
 from equivalent fresh fixtures. The client sees the same timeout in both worlds.
 A pass in one and failure in another yields `unsupported`. A timeout alone never
-means the write failed. Faults are deterministic injections at the response
-boundary. They make no claim about real network delivery or concurrent races.
+means the write failed. The viewer labels these schedules **Before processing**
+and **After processing**. A processed command may only read the queue or return
+an error such as `ID_ORDER`. Compare terminal effects to see what changed.
+Faults are deterministic injections at the response boundary. They make no claim about real network delivery or concurrent races.
 
 | Operation | Workflow subset |
 | --- | --- |
